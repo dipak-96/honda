@@ -8,13 +8,14 @@ function handleBooking(event) {
     const serviceType = document.getElementById('serviceType').value;
     const date = document.getElementById('date').value;
 
+    // ✅ validation
     if (phone.length !== 10 || isNaN(phone)) {
-        alert("Sahi mobile number daalo");
+        alert("Kripya sahi 10-digit mobile number daalein");
         return;
     }
 
-    // 🔥 BACKEND CALL
-    fetch("http://localhost:5000/booking", {
+    // 🔥 BACKEND API CALL (Render ke liye)
+    fetch("/booking", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -27,10 +28,13 @@ function handleBooking(event) {
             serviceType,
             date
         })
-    });
+    })
+    .then(res => res.json())
+    .then(data => console.log(data))
+    .catch(err => console.log(err));
 
     // 🔥 WhatsApp message
-    let message = `🔥 New Booking 🔥%0A
+    let message = `🔥 New Service Booking 🔥%0A
 👤 Name: ${name}%0A
 📞 Phone: ${phone}%0A
 🏍 Bike: ${bikeModel}%0A
@@ -38,11 +42,23 @@ function handleBooking(event) {
 🛠 Service: ${serviceType}%0A
 📅 Date: ${date}`;
 
+    // ✅ TERA NUMBER (correct format)
     let whatsappNumber = "919050866123";
 
     let url = `https://wa.me/${whatsappNumber}?text=${message}`;
 
-    document.getElementById("successMsg").style.display = "block";
+    // ✅ success message
+    const form = document.getElementById('appointmentForm');
+    const successMsg = document.getElementById('successMsg');
 
+    form.style.display = 'none';
+    successMsg.style.display = 'block';
+
+    window.scrollTo({
+        top: successMsg.offsetTop - 100,
+        behavior: 'smooth'
+    });
+
+    // 🔥 WhatsApp open
     window.open(url, "_blank");
 }
