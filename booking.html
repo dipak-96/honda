@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Book Karein - Hero Honda Service Center</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Booking Form ke liye specific styles */
+        .booking-box {
+            background: white;
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #222;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: #ea1b24; /* Focus karne par Hero Red border */
+            box-shadow: 0 0 5px rgba(234, 27, 36, 0.2);
+        }
+        .success-message {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Top Navigation Bar -->
+    <header>
+        <div class="logo">
+            <h1>Hero Honda Center</h1>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="booking.html" style="color: #222;">Book Service</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+    </header>
+
+    <!-- 2. Main Booking Container -->
+    <div class="container">
+        <h2 class="section-title">Online Service Booking</h2>
+        <p style="text-align: center; color: #666; margin-top: -15px;">Apna slot book kijiye aur line mein khade hone se bachiye.</p>
+
+        <div class="booking-box">
+            <!-- Success Message (Submit hone ke baad dikhega) -->
+            <div class="success-message" id="successMsg">
+                ✓ Badhai Ho! Aapka Service Slot Aasani Se Book Ho Gaya Hai.
+            </div>
+
+            <form id="appointmentForm" onsubmit="handleBooking(event)">
+                
+                <!-- Customer Details -->
+                <div class="form-group">
+                    <label for="name">Aapka Naam *</label>
+                    <input type="text" id="name" required placeholder="Apna poora naam likhein">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Mobile Number *</label>
+                    <input type="tel" id="phone" pattern="[0-9]{10}" required placeholder="10-digit mobile number">
+                </div>
+
+                <!-- Bike Details -->
+                <div class="form-group">
+                    <label for="bikeModel">Bike Ka Model Chunnein *</label>
+                    <select id="bikeModel" required>
+                        <option value="">-- select model --</option>
+                        <option value="splendor">Hero Honda Splendor / Plus</option>
+                        <option value="passion">Hero Honda Passion / Pro</option>
+                        <option value="glamour">Hero Honda Glamour</option>
+                        <option value="hf-deluxe">Hero HF Deluxe / CD Deluxe</option>
+                        <option value="cbz">Hero Honda CBZ / Hunk</option>
+                        <option value="karizma">Hero Honda Karizma</option>
+                        <option value="other">Koi Doosri Bike</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bikeNumber">Bike Ka Number (Optional)</label>
+                    <input type="text" id="bikeNumber" placeholder="Jaise: UP 16 AB 1234">
+                </div>
+
+                <!-- Service Details -->
+                <div class="form-group">
+                    <label for="serviceType">Service Ka Type *</label>
+                    <select id="serviceType" required>
+                        <option value="">-- select service --</option>
+                        <option value="general">General Servicing (Oil, Filter, Cleaning)</option>
+                        <option value="engine">Engine Tuning & Repair</option>
+                        <option value="brakes">Brakes & Electrical Fix</option>
+                        <option value="wash">Washing & Full Body Polish</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Service Ki Date *</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn" style="width: 100%; font-size: 18px; margin-top: 10px;">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Footer Section -->
+    <footer>
+        <p>&copy; 2026 Hero Honda Service Center. All Rights Reserved. | Crafted for Riders</p>
+    </footer>
+
+    <!-- JavaScript Link Framework/Logic ke liye -->
+    <script src="script.js"></script>
+    <script>
+        // Aaj ki date se purani date lock karne ke liye chota sa logic
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+    </script>
+</body>
+</html>

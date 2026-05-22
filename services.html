@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamari Services - Hero Honda Service Center</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Is page ke liye thodi specific styling */
+        .services-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        .service-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            width: 48%;
+            margin-bottom: 25px;
+            padding: 25px;
+            border-left: 5px solid #ea1b24; /* Left side mein red line */
+            transition: 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        }
+        .service-card h3 {
+            color: #222;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+        .service-card ul {
+            margin-left: 20px;
+            margin-top: 10px;
+            color: #666;
+        }
+        .service-card ul li {
+            margin-bottom: 5px;
+        }
+        @media (max-width: 768px) {
+            .service-card {
+                width: 100%; /* Mobile par full width dikhega */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Top Navigation Bar -->
+    <header>
+        <div class="logo">
+            <h1>Hero Honda Center</h1>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="services.html" style="color: #222;">Services</a>
+            <a href="booking.html">Book Service</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+    </header>
+
+    <!-- 2. Main Content Container -->
+    <div class="container">
+        <h2 class="section-title">Hamari Bike Services</h2>
+        <p style="text-align: center; color: #666; max-width: 600px; margin: -15px auto 40px auto;">
+            Hum aapki motorcycle ki lambi umar aur behtar mileage ke liye har tarah ki professional servicing dete hain.
+        </p>
+
+        <div class="services-grid">
+            
+            <!-- Service 1 -->
+            <div class="service-card">
+                <h3>General Servicing</h3>
+                <p>Bike ki regular maintenance ke liye sabse best package.</p>
+                <ul>
+                    <li>Engine Oil Change (Genuine Authorized Oil)</li>
+                    <li>Air & Fuel Filter Cleaning</li>
+                    <li>Spark Plug Clean & Gap Adjustment</li>
+                    <li>Chain Clean, Lubrication & Tightening</li>
+                </ul>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card">
+                <h3>Engine Tuning & Repairing</h3>
+                <p>Agar bike drop utha rahi hai, mileage kam de rahi hai ya koi sound hai.</p>
+                <ul>
+                    <li>Carburetor Cleaning & Tuning</li>
+                    <li>Clutch Plate & Pressure Plate Checkup</li>
+                    <li>Engine Tappet Setting</li>
+                    <li>Full Engine Overhauling (As per need)</li>
+                </ul>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card">
+                <h3>Brakes & Electrical Checkup</h3>
+                <p>Aapki safety aur bike ki lights ki complete wiring checkup.</p>
+                <ul>
+                    <li>Front & Rear Brake Shoe Replacement/Cleaning</li>
+                    <li>Brake Cable & Lever Lubrication</li>
+                    <li>Battery Health Checkup</li>
+                    <li>Horn, Indicators, aur Headlight Wiring Fix</li>
+                </ul>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="service-card">
+                <h3>Water Wash & Polish</h3>
+                <p>Bike ko bilkul nayi jaisa chamkane ke liye.</p>
+                <ul>
+                    <li>High-Pressure Foam Washing</li>
+                    <li>Under-Chassis Deep Cleaning</li>
+                    <li>Anti-Rust Spray on Chain & Joints</li>
+                    <li>Premium Body Wax Polishing</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="booking.html" class="btn">Apni Bike ke liye Slot Book Karein</a>
+        </div>
+    </div>
+
+    <!-- 3. Footer Section -->
+    <footer>
+        <p>&copy; 2026 Hero Honda Service Center. All Rights Reserved. | Crafted for Riders</p>
+    </footer>
+
+</body>
+</html>
